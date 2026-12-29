@@ -3,7 +3,7 @@
 Plugin Name: Simply Show Hooks
 Plugin URI: https://wordpress.org/plugins/simply-show-hooks/
 Description: Simply Show Hooks helps theme or plugin developers to quickly see where all the action and filter hooks are on any WordPress page.
-Version: 1.3.3
+Version: 1.3.4
 Author: Stuart O'Brien
 Author URI: https://profiles.wordpress.org/stuartobrien/
 License: GPLv2 or later
@@ -66,6 +66,35 @@ class CX_Simply_Show_Hooks {
 
 		// Init the plugin.
 		add_action( 'init', array( $this, 'plugin_init' ) );
+
+		// Plugins screen row link.
+		add_filter( 'plugin_row_meta', array( $this, 'plugin_row_meta' ), 10, 2 );
+	}
+
+	/**
+	 * PayPal donate URL used by the Plugins screen coffee link.
+	 *
+	 * @return string
+	 */
+	private function get_donate_url() {
+		return 'https://www.paypal.com/donate/?hosted_button_id=VMDGDANV6X3EN';
+	}
+
+	/**
+	 * Add a Buy me a coffee link to this plugin's row on the Plugins screen.
+	 *
+	 * @param string[] $plugin_meta Plugin row meta links.
+	 * @param string   $plugin_file Plugin basename.
+	 * @return string[]
+	 */
+	public function plugin_row_meta( $plugin_meta, $plugin_file ) {
+		if ( plugin_basename( __FILE__ ) !== $plugin_file ) {
+			return $plugin_meta;
+		}
+
+		$plugin_meta[] = '<a href="' . esc_url( $this->get_donate_url() ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Buy me a coffee', 'simply-show-hooks' ) . '</a>';
+
+		return $plugin_meta;
 	}
 
 	/**

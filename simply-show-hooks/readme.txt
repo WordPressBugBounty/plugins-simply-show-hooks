@@ -5,7 +5,7 @@ Tags: hook, action, filter, developer, admin
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.0
-Stable tag: 1.3.3
+Stable tag: 1.3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,9 @@ Please note that in odd cases, due to the nature of actions and filters, the plu
 1. Here you can see Simply Show Hooks doing it's thing on any page of your website.
 
 == Changelog ==
+
+= 1.3.4 =
+* Added a Buy me a coffee link on the Plugins screen.
 
 = 1.3.3 =
 * Updated PayPal donate link.
